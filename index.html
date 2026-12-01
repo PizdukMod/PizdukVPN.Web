@@ -1,0 +1,338 @@
+<!--
+#profile-title: [Warning]ЭТО САЙТ
+#announce: [Warning]ЭТО САЙТ
+vless://00000000-0000-0000-0000-000000000000@127.0.0.1:1?encryption=none&type=tcp#%5BWarning%5D%D0%AD%D0%A2%D0%9E%20%D0%A1%D0%90%D0%99%D0%A2
+-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PizdukVPN</title>
+<meta name="description" content="PizdukVPN — VPN-подписки и конфигурации">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--ink:#eef3f7;--f:255,255,255;--rgb:63,208,255;--on:#03131a;--radius:16px;
+--line:rgb(var(--rgb));--line-dim:rgba(var(--rgb),.35);--dim:rgba(var(--f),.55);
+--card:rgba(var(--f),.03);--card-line:rgba(var(--f),.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overscroll-behavior-y:none}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;min-height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);line-height:1.5;overflow-x:hidden;transition:background .3s,color .3s}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(var(--rgb),.06) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--rgb),.06) 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 10%,transparent 75%);animation:drift 26s linear infinite}
+@keyframes drift{to{background-position:84px 84px}}
+.wrap{width:min(100% - 32px,640px);margin:0 auto;transition:transform .25s}
+header{padding:56px 0 40px;text-align:center}
+.mark{width:56px;height:56px;margin:0 auto 22px;border-radius:14px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-dim);opacity:0;animation:riseIn .6s ease .05s forwards,glow 3.2s ease-in-out 1s infinite}
+.mark svg{width:26px;height:26px;stroke:var(--line)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px var(--line-dim),0 0 20px rgba(var(--rgb),.12)}50%{box-shadow:0 0 0 1px var(--line),0 0 30px rgba(var(--rgb),.3)}}
+h1{font-size:clamp(32px,8vw,42px);font-weight:700;letter-spacing:-1px;opacity:0;animation:riseIn .6s ease .15s forwards}
+.lede{color:var(--dim);font-size:15px;margin-top:10px;opacity:0;animation:riseIn .6s ease .25s forwards}
+.tg{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:11px 18px;border:1px solid var(--card-line);border-radius:11px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;transition:.2s;opacity:0;animation:riseIn .6s ease .35s forwards}
+.tg:hover{border-color:var(--line-dim);background:rgba(var(--rgb),.06);transform:translateY(-2px)}
+.tg .dot{width:6px;height:6px;border-radius:50%;background:var(--line);animation:blink 2s ease-in-out infinite}
+.donate{display:flex;align-items:center;justify-content:center;gap:9px;width:fit-content;margin:14px auto 0;padding:13px 28px;border:1px solid var(--line);border-radius:12px;background:rgba(var(--rgb),.12);color:var(--ink);text-decoration:none;font-size:15px;font-weight:700;transition:.2s;opacity:0;animation:riseIn .6s ease .45s forwards}
+.donate:hover{background:rgba(var(--rgb),.2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--rgb),.2)}
+.donate:active{transform:scale(.97)}
+.donate .heart{display:inline-block;font-size:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(var(--rgb),.5)}50%{opacity:.5;box-shadow:0 0 0 4px rgba(var(--rgb),0)}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+section{margin-top:44px}
+section.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+section.reveal.in{opacity:1;transform:none}
+.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.section-head h2{font-size:15px;font-weight:600;color:var(--dim)}
+.section-head .rule{flex:1;height:1px;background:var(--card-line)}
+.sub-list{display:flex;flex-direction:column;gap:10px}
+.sub{opacity:0;animation:riseIn .5s ease forwards;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--card);padding:18px;display:flex;align-items:center;gap:14px;transition:.25s}
+.sub:nth-child(2){animation-delay:.1s}.sub:nth-child(3){animation-delay:.15s}.sub:nth-child(4){animation-delay:.2s}.sub:nth-child(5){animation-delay:.25s}
+.sub:hover{border-color:var(--line-dim);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.sub-info{flex:1;min-width:0}
+.sub-info h3{font-size:15px;font-weight:600}
+.sub-info p{font-size:12.5px;color:var(--dim);margin-top:3px}
+.sub-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.copy-btn{padding:9px 14px;border-radius:9px;border:1px solid var(--card-line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+.copy-btn:hover{border-color:var(--line-dim);background:rgba(var(--rgb),.08)}
+.copy-btn:active{transform:scale(.94)}
+.copy-btn.copied{background:var(--line);border-color:var(--line);color:var(--on)}
+.alt-link{font-size:11.5px;color:var(--dim);text-decoration:underline;text-underline-offset:2px;background:none;border:none;cursor:pointer;font-family:inherit;padding:4px}
+.alt-link:hover{color:var(--line)}
+.connect-card{border:1px solid var(--card-line);border-radius:var(--radius);background:var(--card);padding:20px}
+.connect-steps li{list-style:none;display:flex;gap:12px;padding:10px 0;font-size:13.5px;color:var(--dim);border-bottom:1px solid var(--card-line)}
+.connect-steps li:last-child{border:none;padding-bottom:0}.connect-steps li:first-child{padding-top:0}
+.connect-steps b{color:var(--ink);font-weight:500}
+.step-i{color:var(--line);font-family:'Space Grotesk';font-weight:600;font-size:13px;flex-shrink:0}
+.apps-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.apps-row::-webkit-scrollbar{display:none}
+.app-chip{flex:0 0 58%;max-width:240px;scroll-snap-align:start;display:flex;align-items:center;gap:10px;border:1px solid var(--card-line);border-radius:12px;padding:15px;text-decoration:none;color:var(--ink);background:var(--card);transition:.2s}
+.app-chip:hover{border-color:var(--line-dim);background:rgba(var(--rgb),.06)}
+.app-chip .name{font-size:13.5px;font-weight:600}
+.app-chip .arrow{margin-left:auto;color:var(--dim)}
+.swipe-hint{font-size:11.5px;color:var(--dim);text-align:center;margin-top:8px}
+.support-line{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--card);padding:18px 20px}
+.support-line p{font-size:13px;color:var(--dim)}
+.support-line a{color:var(--line);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+.notice{margin-top:18px;font-size:12px;color:var(--dim);text-align:center;padding:0 8px}
+footer{margin-top:50px;padding:30px 0 40px;text-align:center;font-size:11.5px;color:rgba(var(--f),.35)}
+footer a{color:inherit;text-decoration:none}
+#fx{display:block;margin:14px auto 0;background:none;border:none;font:inherit;font-size:9px;color:rgba(var(--f),.18);cursor:default;padding:6px 10px;letter-spacing:.5px;-webkit-tap-highlight-color:transparent}
+#fx.on{color:rgba(var(--rgb),.5)}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px) + 14px);transform:translate(-50%,80px);opacity:0;background:var(--line);color:var(--on);padding:11px 16px;border-radius:10px;font-size:12.5px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.4);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* themes */
+#thBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:40;width:40px;height:40px;border-radius:12px;border:1px solid var(--card-line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#thMenu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);right:12px;z-index:40;width:min(260px,calc(100vw - 24px));max-height:70vh;overflow-y:auto;border-radius:18px;padding:8px;background:var(--bg);border:1px solid var(--card-line);box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
+#thMenu.open{display:block;animation:riseIn .2s}
+.th{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:none;background:none;color:var(--ink);font:inherit;font-size:15px;border-radius:12px;cursor:pointer;text-align:left}
+.th:hover{background:var(--card)}
+.th.sel{font-weight:700}
+.th.sel::after{content:"✓";margin-left:auto;color:var(--line)}
+.sw{display:flex;width:34px;height:17px;border-radius:6px;overflow:hidden;border:1px solid rgba(128,128,128,.3);flex-shrink:0}
+.sw i{flex:1}
+/* overlays */
+.scream{position:fixed;inset:0;z-index:100;background:#e00;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 clamp(30px,10vw,60px)/1.1 'Space Grotesk',sans-serif;text-transform:uppercase;animation:flash .12s steps(2) infinite}
+.scream.show{display:flex}
+@keyframes flash{50%{background:#000;color:#f00}}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal .box{width:min(100%,420px);background:var(--bg);border:1px solid var(--line-dim);border-radius:18px;padding:20px;animation:riseIn .25s}
+.modal p{font-size:14px;margin-bottom:14px}
+.modal .row{display:flex;gap:10px}.modal .row button{flex:1}
+.pull{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:0;right:0;text-align:center;font-size:11px;color:var(--dim);opacity:0;pointer-events:none}
+#back{position:fixed;inset:0;z-index:200;display:none;overflow:hidden;color:#3a3200;text-align:center;font-family:'Times New Roman',serif;background:repeating-linear-gradient(90deg,#c8b84a 0 38px,#b9a93f 38px 40px),#c8b84a}
+#back.show{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;animation:fadeIn 1.5s}
+@keyframes fadeIn{from{opacity:0}}
+#back::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.75));animation:flick 3s infinite;pointer-events:none;z-index:1}
+#back::after{display:none;content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:repeating-linear-gradient(90deg,#8a7d2c 0 60px,#7a6e25 60px 62px);opacity:.7;pointer-events:none}
+@keyframes flick{0%,100%{opacity:1}8%{opacity:.7}10%{opacity:1}55%{opacity:.85}57%{opacity:1}}
+#back h2{font-size:30px;position:relative;z-index:1}#back p{position:relative;z-index:1;max-width:300px}
+#back button{position:relative;z-index:2;padding:10px 20px;background:#3a3200;color:#e8dc7a;border:none;font:inherit;cursor:pointer}
+.p{position:fixed;z-index:120;pointer-events:none;font-size:22px;transition:transform .8s cubic-bezier(.1,.8,.3,1),opacity .8s}
+#intro{position:relative;z-index:2;transition:opacity 1.5s;pointer-events:none}
+#bc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;animation:fallin 1.4s ease-out}
+@keyframes fallin{from{transform:scale(3.5) rotate(6deg);filter:blur(14px) brightness(3)}to{transform:none;filter:none}}
+#joy{display:none;position:absolute;z-index:3;left:max(30px,env(safe-area-inset-left,0px));bottom:30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);touch-action:none}
+#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none}
+@media(pointer:coarse){#joy{display:block}}
+#hud{position:absolute;z-index:3;top:10px;left:12px;font:12px sans-serif;color:#f3e98a;opacity:.7;pointer-events:none}
+#back.rot{inset:auto;top:0;left:100%;transform-origin:0 0;transform:rotate(90deg)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translate(-8px,5px)}75%{transform:translate(8px,-5px)}}
+@media(max-width:520px){.sub{flex-direction:column;align-items:stretch}.sub-actions{width:100%;justify-content:space-between}.copy-btn{flex:1}.support-line{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.scream{animation:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<button id="thBtn" aria-label="Темы">🎨</button>
+<div id="thMenu"></div>
+<div class="pull" id="pull">тяните ещё…</div>
+<div class="wrap" id="wrap">
+
+  <header>
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5l-8-3Z"/></svg></div>
+    <h1>PizdukVPN</h1>
+    <p class="lede">Быстрые конфигурации. Простое подключение.</p>
+    <a class="tg" href="https://t.me/PizMod" target="_blank" rel="noopener"><span class="dot"></span> Telegram · @PizMod</a>
+    <a class="donate" href="https://pay.cloudtips.ru/p/02dbe8fb" target="_blank" rel="noopener"><span class="heart">💙</span> Поддержать <span>☕</span><span>🙏</span></a>
+  </header>
+
+  <section class="reveal">
+    <div class="section-head"><h2>Подписки</h2><div class="rule"></div></div>
+    <div class="sub-list">
+      <div class="sub"><div class="sub-info"><h3>Чёрные списки</h3><p>Основная подписка с конфигурациями</p></div>
+        <div class="sub-actions"><button class="copy-btn" onclick="copySub(this,'https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub')">Копировать</button></div></div>
+      <div class="sub"><div class="sub-info"><h3>ЧС · Автовыбор</h3><p>Подбирает рабочую конфигурацию сама</p></div>
+        <div class="sub-actions"><button class="alt-link" onclick="copySub(this,'https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/suB.auto2')">альт.</button>
+        <button class="copy-btn" onclick="copySub(this,'https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub.auto','https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/suB.auto2')">Копировать</button></div></div>
+      <div class="sub"><div class="sub-info"><h3>Белые списки</h3><p>Подписка с конфигурациями БС</p></div>
+        <div class="sub-actions"><button class="copy-btn" onclick="copySub(this,'https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl')">Копировать</button></div></div>
+      <div class="sub"><div class="sub-info"><h3>БС · Автовыбор</h3><p>Подбирает рабочую конфигурацию сама с конфигурациями БС</p></div>
+        <div class="sub-actions"><button class="alt-link" onclick="copySub(this,'https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl.auto2')">альт.</button>
+        <button class="copy-btn" onclick="copySub(this,'https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl.auto','https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/wl.auto2')">Копировать</button></div></div>
+      <div class="sub"><div class="sub-info"><h3>Миксер</h3><p>Объединяет конфигурации из других подписок в один список</p></div>
+        <div class="sub-actions"><button class="copy-btn" onclick="copySub(this,'https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/Mixer')">Копировать</button></div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-head"><h2>Подключение</h2><div class="rule"></div></div>
+    <div class="connect-card"><ul class="connect-steps">
+      <li><span class="step-i">01</span><span><b>Установите клиент</b> — Happ, V2RayTun и др. (ниже).</span></li>
+      <li><span class="step-i">02</span><span>Скопируйте нужную подписку выше.</span></li>
+      <li><span class="step-i">03</span><span>Добавьте ссылку в разделе подписок клиента и обновите её.</span></li>
+    </ul></div>
+  </section>
+
+  <section class="reveal" id="clients">
+    <div class="section-head"><h2>Клиенты</h2><div class="rule"></div></div>
+    <div class="apps-row">
+      <a class="app-chip" href="https://www.happ.su/main" target="_blank" rel="noopener"><span class="name">Happ</span><span class="arrow">→</span></a>
+      <a class="app-chip" href="https://play.google.com/store/search?q=V2RayTun&c=apps" target="_blank" rel="noopener"><span class="name">V2RayTun</span><span class="arrow">→</span></a>
+      <a class="app-chip" href="https://github.com/search?q=nekobox%2B&type=repositories" target="_blank" rel="noopener"><span class="name">Nekobox+</span><span class="arrow">→</span></a>
+      <a class="app-chip" href="https://github.com/throneproj/Throne/releases" target="_blank" rel="noopener"><span class="name">Throne</span><span class="arrow">→</span></a>
+      <a class="app-chip" href="https://play.google.com/store/apps/details?id=llc.itdev.incy" target="_blank" rel="noopener"><span class="name">Incy</span><span class="arrow">→</span></a>
+    </div>
+    <p class="swipe-hint">← листайте →</p>
+  </section>
+
+  <section class="reveal">
+    <div class="support-line"><p>Подписка не работает или конфигурация не импортируется?</p><a href="https://t.me/Harachok" target="_blank" rel="noopener">Написать в поддержку →</a></div>
+    <p class="notice">Конфигурации могут переставать работать — обновите подписку или выберите другую.</p>
+  </section>
+
+  <footer>
+    PizdukVPN © 2026 · <a href="https://t.me/PizMod" target="_blank" rel="noopener">Telegram @PizMod</a>
+    <button id="fx" type="button">спецэффекты</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Ссылка скопирована</div>
+<div class="scream" id="scream">НЕ ВСТАВЛЯЙТЕ ССЫЛКУ САЙТА В КЛИЕНТ</div>
+<div class="modal" id="modal"><div class="box">
+  <p>Если в Happ не получилось добавить авто выбор — используйте альтернативную подписку.</p>
+  <div class="row"><button class="copy-btn" id="altCopy">Копировать</button><button class="copy-btn" onclick="modal.classList.remove('show')">Закрыть</button></div>
+</div></div>
+<div id="back"><canvas id="bc" width="320" height="170"></canvas><div id="hud"></div><div id="intro"><h2>Level 0</h2><p>Найдите зелёную дверь. Не дайте ему вас поймать.</p></div><div id="joy"><div id="knob"></div></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)}, modal=$('modal');
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
+/* copy */
+function copyText(t){return navigator.clipboard.writeText(t).catch(function(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()})}
+function copySub(btn,text,alt){
+  copyText(text).then(function(){
+    var old=btn.textContent,isAlt=btn.classList.contains('alt-link');
+    btn.textContent='✓';if(!isAlt)btn.classList.add('copied');
+    showToast();boom(btn);
+    setTimeout(function(){btn.textContent=old;btn.classList.remove('copied')},1400);
+    if(alt){$('altCopy').onclick=function(){copyText(alt).then(function(){showToast();boom($('altCopy'))})};setTimeout(function(){modal.classList.add('show')},350)}
+  });
+}
+function showToast(){var t=$('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1800)}
+/* special effects */
+var fxOn=st('fx')==='1',fb=$('fx');if(fxOn)fb.classList.add('on');
+fb.onclick=function(){fxOn=!fxOn;st('fx',fxOn?'1':'0');fb.classList.toggle('on',fxOn);if(fxOn)boom(fb)};
+function boom(el){
+  if(!fxOn)return;
+  var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,e=['💥','🔥','✨','💣','⭐'];
+  for(var i=0;i<30;i++){(function(){var p=document.createElement('div');p.className='p';p.textContent=e[i%5];p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);
+    var a=Math.random()*6.28,d=80+Math.random()*180;
+    requestAnimationFrame(function(){p.style.transform='translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale('+(.6+Math.random()*1.4)+') rotate('+Math.random()*540+'deg)';p.style.opacity=0});
+    setTimeout(function(){p.remove()},900)})()}
+  document.body.style.animation='shake .4s';setTimeout(function(){document.body.style.animation=''},450);
+  if(navigator.vibrate)navigator.vibrate([400,50,400,50,600,50,800]);
+}
+/* themes: [id,name,swatchDark,accent,bg,ink,fg(rgb),textOnAccent] */
+var W='255,255,255',T=[
+['classic','Классическая','#0b3d55','#3fd0ff','#0a0c10','#eef3f7',W,'#03131a'],
+['amoled','AMOLED','#000000','#ffffff','#000000','#f2f2f2',W,'#000'],
+['sky','Небо','#1558c0','#66aaff','#070d1a','#e6eefc',W,'#04122b'],
+['mint','Мята','#0f6b47','#34d99b','#06120e','#e3f5ec',W,'#02170e'],
+['violet','Фиолетовая','#5b2d96','#b36bff','#0f0a1a','#f0e8fc',W,'#1a0833'],
+['flower','Цветочная','#c0143c','#ff7088','#22101a','#f6e3ea',W,'#2b0612'],
+['sand','Песочная','#b3540c','#fcc022','#150f08','#f6ecda',W,'#241600'],
+['aqua','Аква','#0f7373','#30d6c4','#061313','#e0f6f3',W,'#02201c'],
+['sunset','Закат','#000000','#ff9a40','#0a0806','#f8ece0',W,'#2a1100'],
+['graphite','Графит','#000000','#5fa5ff','#0b0c0e','#e8ecf2',W,'#031326'],
+['light','Светлая','#ffffff','#0a84c6','#f4f7fb','#10151c','0,0,0','#ffffff']];
+function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)}).join(',')}
+function applyTheme(id){
+  var t=T.filter(function(x){return x[0]===id})[0]||T[0],s=document.documentElement.style;
+  s.setProperty('--bg',t[4]);s.setProperty('--ink',t[5]);s.setProperty('--f',t[6]);s.setProperty('--rgb',rgb(t[3]));s.setProperty('--on',t[7]);
+  s.colorScheme=id==='light'?'light':'dark';st('theme',id);
+  [].forEach.call(document.querySelectorAll('.th'),function(b){b.classList.toggle('sel',b.dataset.id===id)});
+}
+T.forEach(function(t){var b=document.createElement('button');b.className='th';b.dataset.id=t[0];
+  b.innerHTML='<span class="sw"><i style="background:'+t[2]+'"></i><i style="background:'+t[3]+'"></i></span>'+t[1];
+  b.onclick=function(){applyTheme(t[0]);$('thMenu').classList.remove('open')};$('thMenu').appendChild(b)});
+$('thBtn').onclick=function(e){e.stopPropagation();$('thMenu').classList.toggle('open')};
+document.addEventListener('click',function(e){if(!$('thMenu').contains(e.target))$('thMenu').classList.remove('open')});
+applyTheme(st('theme')||'classic');
+/* screamer when clients section first appears */
+var screamed=false;
+function scream(){if(screamed)return;screamed=true;var s=$('scream');s.classList.add('show');if(navigator.vibrate)navigator.vibrate(200);setTimeout(function(){s.classList.remove('show')},1600)}
+/* reveal */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='clients')scream();io.unobserve(e.target)}})},{threshold:.35,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('section.reveal').forEach(function(s){io.observe(s)});
+}else document.querySelectorAll('section.reveal').forEach(function(s){s.classList.add('in')});
+/* backrooms: pull UP at the bottom of the page */
+var falling=false,y0=null,dy=0,wrap=$('wrap'),pull=$('pull'),ac,bk=$('back'),run=false,rot=false;
+function pullUI(d){if(falling)return;wrap.style.transition=d?'none':'';wrap.style.transform=d?'translateY(-'+Math.min(d*.35,130)+'px)':'';pull.style.opacity=d>80?Math.min(1,d/260):0;pull.textContent=d>260?'отпустите…':'тяните ещё…'}
+function atBot(){return innerHeight+scrollY>=document.documentElement.scrollHeight-3}
+addEventListener('touchstart',function(e){y0=atBot()?e.touches[0].clientY:null;dy=0},{passive:true});
+addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,y0-e.touches[0].clientY);pullUI(dy)},{passive:true});
+addEventListener('touchend',function(){if(y0!==null&&dy>260)enter();y0=null;dy=0;pullUI(0)});
+var wh=0;addEventListener('wheel',function(e){if(atBot()&&e.deltaY>0){wh+=e.deltaY;if(wh>1500){wh=0;enter()}}else wh=0},{passive:true});
+function fit(){rot=innerHeight>innerWidth;bk.classList.toggle('rot',rot);bk.style.width=rot?innerHeight+'px':'';bk.style.height=rot?innerWidth+'px':''}
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200)});
+function snd(f,d,t,v){if(!ac)return;try{var o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function noise(){try{var b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);var n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start()}catch(e){}}
+function enter(){
+  if(falling)return;falling=true;
+  var de=document.documentElement;try{(de.requestFullscreen||de.webkitRequestFullscreen).call(de).then(function(){return screen.orientation.lock('landscape')}).catch(function(){})}catch(e){}
+  wrap.style.transition='transform .7s ease-in,opacity .7s,filter .7s';wrap.style.transform='translateY(-35vh) scale(.8)';wrap.style.opacity=0;wrap.style.filter='blur(6px)';pull.style.opacity=0;
+  if(navigator.vibrate)navigator.vibrate([60,40,250]);
+  try{ac=new(window.AudioContext||window.webkitAudioContext)();[55,110,111.5].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;g.gain.value=i?.012:.035;o.connect(g);g.connect(ac.destination);o.start()})}catch(e){}
+  setTimeout(function(){bk.classList.add('show');fit();startLevel(0);run=true;loop()},650);
+}
+function leave(msg){run=false;falling=false;caught=0;bk.classList.remove('show');try{ac&&ac.close()}catch(e){}ac=null;
+  try{document.fullscreenElement&&document.exitFullscreen();screen.orientation.unlock()}catch(e){}
+  wrap.style.cssText='';scrollTo(0,0);if(msg){var t=$('toast');t.textContent=msg;showToast();setTimeout(function(){t.textContent='Ссылка скопирована'},2300)}}
+/* backrooms engine: infinite procedural raycaster, 4 levels */
+var LV=[{n:'Level 0 · Жёлтые комнаты',w:[205,188,78],c:'#8c8238',f:'#6a5f22',m:.025},
+{n:'Level 1 · Парковка',w:[150,150,158],c:'#3a3a3d',f:'#262628',m:.03},
+{n:'Level 2 · Тоннели',w:[165,85,45],c:'#2a1a10',f:'#1d120a',m:.034},
+{n:'Level 3 · Красный этаж',w:[200,30,30],c:'#2a0606',f:'#1a0303',m:.04}];
+var lv=0,P={x:3.5,y:3.5,a:.8},D,M,mt,dark=0,nb=0,beat=0,caught=0,K={},J={x:0,y:0},cv=$('bc'),cx=cv.getContext('2d'),CW=cv.width,CH=cv.height,zb=[];
+function solid(x,y){x=Math.floor(x);y=Math.floor(y);if(Math.abs(x-3)<2&&Math.abs(y-3)<2)return 0;var h=Math.sin(x*127.1+y*311.7)*43758.5453;h-=Math.floor(h);
+  if(lv==0)return(x%7==0||y%7==0)?(h<.6?1:0):(h<.07?1:0);
+  if(lv==1)return((x%4==0&&y%4==0)||h<.04)?1:0;
+  if(lv==2){var a=x%2==0,b=y%2==0;return a&&b?1:(!a&&!b?0:(h<.5?1:0))}
+  return(x%5==0||y%5==0)?(h<.7?1:0):(h<.1?1:0)}
+function startLevel(l){lv=l;P={x:3.5,y:3.5,a:.8};D={x:17.5,y:13.5};while(solid(D.x,D.y))D.x++;var t=Date.now();M={on:0,x:0,y:0};mt=t+(l?5000:9000);dark=0;nb=t+14000+Math.random()*9000;
+  $('hud').textContent=LV[l].n;var i=$('intro');i.firstChild.textContent=LV[l].n;i.style.transition='none';i.style.opacity=1;setTimeout(function(){i.style.transition='opacity 1.5s';i.style.opacity=0},3500);if(navigator.vibrate)navigator.vibrate(80)}
+function fig(u){var r=[];if(u>.36&&u<.64)r.push([0,.14]);if(u>.28&&u<.72)r.push([.14,.6]);if((u>.1&&u<.28)||(u>.72&&u<.9))r.push([.2,.85]);if(u>.3&&u<.7&&Math.abs(u-.5)>.04)r.push([.6,1]);return r}
+function spr(o,door){var rx=o.x-P.x,ry=o.y-P.y,a=Math.atan2(ry,rx)-P.a;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>.8)return;var pd=Math.hypot(rx,ry)*Math.cos(a),h=CH/Math.max(pd,.1),w=h*.7,x0=(a/1.1+.5)*CW-w/2;
+  for(var c=Math.max(0,x0|0);c<Math.min(CW,x0+w);c++){if(zb[c]<pd)continue;var u=(c-x0)/w;
+    if(door){if(u>.2&&u<.8){cx.fillStyle='#4f8';cx.fillRect(c,(CH-h)/2+h*.1,1,h*.9)}}
+    else{var H=h*1.25,T=(CH-H)/2;cx.fillStyle='#000';fig(u).forEach(function(r){cx.fillRect(c,T+r[0]*H,1,(r[1]-r[0])*H+1)});if((u>.42&&u<.47)||(u>.53&&u<.58)){cx.fillStyle='#fff';cx.fillRect(c,T+H*.05,1,H*.03+1)}}}}
+function loop(){
+  if(!run)return;var t=Date.now(),L=LV[lv];
+  if(caught){var q=t-caught,j=function(){return Math.random()*8-4};cx.fillStyle=q%160<80?'#000':'#900';cx.fillRect(0,0,CW,CH);cx.fillStyle='#fff';
+    [.34,.66].forEach(function(e){cx.beginPath();cx.ellipse(CW*e+j(),CH*.36+j(),22,34,0,0,6.3);cx.fill()});cx.fillRect(CW*.28+j(),CH*.62,CW*.44,CH*.3);cx.fillStyle='#000';cx.fillRect(CW*.3+j(),CH*.66,CW*.4,CH*.22);
+    if(q>1400)leave('Вас поймали… вы снова на сайте');else requestAnimationFrame(loop);return}
+  if(!dark&&t>nb){dark=t+4000+Math.random()*5000;snd(90,.1,'square',.2)}else if(dark&&t>dark){dark=0;nb=t+12000+Math.random()*12000;snd(170,.06,'square',.12)}
+  var f=Math.max(-1,Math.min(1,(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0)-J.y)),sd=Math.max(-1,Math.min(1,(K.d?1:0)-(K.a?1:0)+J.x)),sp=.037;
+  if(K.arrowleft)P.a-=.04;if(K.arrowright)P.a+=.04;
+  var nx=P.x+(Math.cos(P.a)*f-Math.sin(P.a)*sd)*sp,ny=P.y+(Math.sin(P.a)*f+Math.cos(P.a)*sd)*sp;if(!solid(nx,P.y))P.x=nx;if(!solid(P.x,ny))P.y=ny;
+  if(!M.on&&t>mt){M.on=1;M.x=P.x-11;M.y=P.y-11}
+  if(M.on){var ex=P.x-M.x,ey=P.y-M.y,ed=Math.hypot(ex,ey),s=L.m*(dark?1.25:1);M.x+=ex/ed*s;M.y+=ey/ed*s;
+    if(ed<.7){caught=t;noise();if(navigator.vibrate)navigator.vibrate([200,50,600]);requestAnimationFrame(loop);return}
+    if(ed<10&&t>beat){beat=t+250+ed*60;snd(48,.15,'sine',.6);if(navigator.vibrate)navigator.vibrate(30)}}
+  if(Math.hypot(P.x-D.x,P.y-D.y)<.8){if(lv<3){startLevel(lv+1);requestAnimationFrame(loop)}else leave('Вы выбрались из Backrooms…');return}
+  var fl=(Math.sin(t/90)>.92||Math.sin(t/1700)>.97)?.5:1,g=cx.createLinearGradient(0,0,0,CH);g.addColorStop(0,L.c);g.addColorStop(.5,'#000');g.addColorStop(1,L.f);cx.fillStyle=g;cx.fillRect(0,0,CW,CH);
+  for(var i=0;i<CW;i++){
+    var an=P.a+(i/CW-.5)*1.1,dx=Math.cos(an),dy2=Math.sin(an),mx=Math.floor(P.x),my=Math.floor(P.y),ddx=Math.abs(1/dx),ddy=Math.abs(1/dy2),sx=dx<0?-1:1,sy=dy2<0?-1:1,
+    sdx=(dx<0?P.x-mx:mx+1-P.x)*ddx,sdy=(dy2<0?P.y-my:my+1-P.y)*ddy,side=0,n=0;
+    while(n++<40){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}if(solid(mx,my))break}
+    var d=(side?sdy-ddy:sdx-ddx)*Math.cos(an-P.a);zb[i]=d;var h=CH/Math.max(d,.1),k=Math.max(.05,1/(1+d*.32))*(side?.75:1)*fl*(dark?.5:1);
+    cx.fillStyle='rgb('+(L.w[0]*k|0)+','+(L.w[1]*k|0)+','+(L.w[2]*k|0)+')';cx.fillRect(i,(CH-h)/2,1,h)}
+  spr(D,1);if(M.on)spr(M,0);
+  if(dark){var r=CH*(.62+Math.random()*.06),rg=cx.createRadialGradient(CW/2,CH/2,8,CW/2,CH/2,r);rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,.985)');cx.fillStyle=rg;cx.fillRect(0,0,CW,CH)}
+  requestAnimationFrame(loop)}
+addEventListener('keydown',function(e){K[e.key.toLowerCase()]=1});addEventListener('keyup',function(e){K[e.key.toLowerCase()]=0});
+function Lc(x,y){return rot?[y,-x]:[x,y]}
+var jb=$('joy'),kn=$('knob'),jc,lx=null;
+function jm(e){if(!jc)return;var v=Lc(e.clientX-jc[0],e.clientY-jc[1]),l=Math.hypot(v[0],v[1]),m=Math.min(l,45)/(l||1);v=[v[0]*m,v[1]*m];J.x=v[0]/45;J.y=v[1]/45;kn.style.transform='translate('+v[0]+'px,'+v[1]+'px)'}
+jb.onpointerdown=function(e){jb.setPointerCapture(e.pointerId);var r=jb.getBoundingClientRect();jc=[r.left+r.width/2,r.top+r.height/2];jm(e)};
+jb.onpointermove=jm;jb.onpointerup=jb.onpointercancel=function(){jc=null;J.x=J.y=0;kn.style.transform=''};
+cv.onpointerdown=function(e){lx=[e.clientX,e.clientY]};
+cv.onpointermove=function(e){if(lx){var v=Lc(e.clientX-lx[0],e.clientY-lx[1]);P.a+=v[0]*.008;lx=[e.clientX,e.clientY]}};
+cv.onpointerup=function(){lx=null};
+</script>
+</body>
+</html>
