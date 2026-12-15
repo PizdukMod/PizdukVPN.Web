@@ -143,6 +143,36 @@ footer a{color:inherit;text-decoration:none}
 #ckA{font-size:12px;color:var(--dim);margin-top:12px;min-height:30px}
 @media(max-width:520px){.sub{flex-direction:column;align-items:stretch}.sub-actions{width:100%;justify-content:space-between}.copy-btn{flex:1}.support-line{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.scream{animation:none}}
+/* ===== new year countdown ===== */
+#nyTab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 7px 10px 9px;border:1px solid var(--card-line);border-right:none;border-radius:12px 0 0 12px;background:var(--bg);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;opacity:.9;animation:nyNudge 3.6s ease-in-out 2s infinite}
+#nyTab small{font-size:14px;color:var(--dim)}
+@keyframes nyNudge{0%,84%,100%{transform:translateY(-50%)}92%{transform:translate(-7px,-50%)}}
+#ny{position:fixed;inset:0;z-index:60;display:flex;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px calc(env(safe-area-inset-bottom,0px) + 20px);background:rgba(10,12,16,.94);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateX(100%);visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s .55s;will-change:transform}
+#ny.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+#ny.drag{transition:none;visibility:visible}
+.nyx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:40px;height:40px;border-radius:12px;border:1px solid var(--card-line);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.nyin{margin:auto;width:min(100%,420px);text-align:center}
+.nytree{font-size:60px;line-height:1;display:inline-block;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(var(--rgb),.35))}
+#ny h2{font-size:clamp(22px,6.5vw,30px);font-weight:700;margin-top:10px;letter-spacing:-.4px}
+.nytz{font-size:12px;color:var(--dim);margin:6px 0 22px}
+.nyg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.nyc{border:1px solid var(--card-line);background:var(--card);border-radius:var(--radius);padding:14px 2px 11px;box-shadow:0 0 28px rgba(var(--rgb),.07)}
+.nyv{position:relative;height:1.15em;overflow:hidden;font:700 clamp(28px,9vw,44px)/1.15 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:var(--line)}
+.nyv span{position:absolute;inset:0;display:block;text-align:center}
+@keyframes nyIn{from{transform:translateY(100%);opacity:0}}
+@keyframes nyOut{to{transform:translateY(-100%);opacity:0}}
+.nyl{font-size:11px;color:var(--dim);margin-top:5px}
+.nybar{height:6px;border-radius:6px;background:var(--card-line);margin-top:22px;overflow:hidden}
+.nybar i{display:block;height:100%;width:0;border-radius:6px;background:var(--line);box-shadow:0 0 12px rgba(var(--rgb),.6);transition:width .6s}
+.nyp{font-size:12px;color:var(--dim);margin-top:8px}
+.nyh{font-size:11.5px;color:var(--dim);margin-top:26px;opacity:.7}
+#nyfx{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none;display:none}
+#nyGreet{position:fixed;inset:0;z-index:151;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;pointer-events:none;font-family:'Space Grotesk',sans-serif}
+#nyGreet.show{display:flex}
+#nyGreet b{font-size:clamp(32px,10vw,60px);color:#fff;text-shadow:0 4px 28px rgba(0,0,0,.65);animation:nyPop .9s cubic-bezier(.2,1.4,.3,1) both}
+#nyGreet span{font-size:clamp(70px,26vw,160px);font-weight:700;line-height:1;background:linear-gradient(90deg,#ffd54a,#ff6bd6,#3fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px rgba(0,0,0,.55));animation:nyPop 1s .25s cubic-bezier(.2,1.4,.3,1) both}
+#nyGreet button{pointer-events:auto;margin-top:26px;padding:10px 18px;border-radius:11px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:13px;cursor:pointer}
+@keyframes nyPop{from{transform:scale(.2);opacity:0}}
 </style>
 </head>
 <body>
@@ -214,6 +244,27 @@ footer a{color:inherit;text-decoration:none}
     <button id="fx" type="button">спецэффекты</button>
   </footer>
 </div>
+
+<button id="nyTab" type="button" aria-label="До Нового года"><span>🎄</span><small>‹</small></button>
+<aside id="ny" aria-hidden="true" aria-label="До Нового года">
+  <button class="nyx" id="nyX" type="button" aria-label="Закрыть">✕</button>
+  <div class="nyin">
+    <div class="nytree">🎄</div>
+    <h2 id="nyT">До Нового года</h2>
+    <p class="nytz" id="nyZ"></p>
+    <div class="nyg">
+      <div class="nyc"><div class="nyv" id="nyd"></div><div class="nyl" id="nydl">дней</div></div>
+      <div class="nyc"><div class="nyv" id="nyh"></div><div class="nyl" id="nyhl">часов</div></div>
+      <div class="nyc"><div class="nyv" id="nym"></div><div class="nyl" id="nyml">минут</div></div>
+      <div class="nyc"><div class="nyv" id="nys"></div><div class="nyl" id="nysl">секунд</div></div>
+    </div>
+    <div class="nybar"><i id="nyB"></i></div>
+    <p class="nyp" id="nyP"></p>
+    <p class="nyh">свайп вправо — назад</p>
+  </div>
+</aside>
+<canvas id="nyfx"></canvas>
+<div id="nyGreet"><b>С Новым годом!</b><span id="nyYr"></span><button id="nyOk" type="button">✕ закрыть</button></div>
 
 <div class="toast" id="toast">Ссылка скопирована</div>
 <div class="modal" id="modal"><div class="box"><button class="x" aria-label="Закрыть" onclick="closeModal()">✕</button>
@@ -452,6 +503,197 @@ cv.onpointerup=function(){lx=null};
 for(var i=0;i<70;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,v:.4+Math.random()*1.1,p:Math.random()*6});
 (function f(){if(document.documentElement.classList.contains('vt')){requestAnimationFrame(f);return}x.clearRect(0,0,W,H);x.fillStyle=document.documentElement.style.colorScheme==='light'?'rgba(255,255,255,.92)':'rgba(255,255,255,.8)';
 S.forEach(function(q){q.y+=q.v;q.p+=.02;q.x+=Math.sin(q.p)*.5;if(q.y>H){q.y=-5;q.x=Math.random()*W}x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fill()});requestAnimationFrame(f)})()})();
+</script>
+<script>
+/* ===== new year countdown: swipe left, local timezone, midnight celebration ===== */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var P=$('ny'),tab=$('nyTab'),open=false;
+/* тест: добавьте к адресу ?nytest (12 сек до "полуночи") или ?nytest=30 */
+var qm=location.search.match(/[?&]nytest(?:=(\d+))?/),testT=qm?Date.now()+(+(qm[1]||12))*1000:0;
+function mk(n){var y=new Date(n).getFullYear()+1;if(testT&&n<testT)return{t:testT,y:y};return{t:new Date(y,0,1).getTime(),y:y}}
+var G=mk(Date.now());
+function pl(n,a,b,c){n=Math.abs(n)%100;var m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c}
+function pad(n){return n<10?'0'+n:''+n}
+
+/* часовой пояс телефона */
+(function(){var z='',o=-new Date().getTimezoneOffset()/60;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  $('nyZ').textContent='по времени вашего телефона · '+(z?z+' · ':'')+'UTC'+(o>=0?'+':'−')+Math.abs(o)})();
+
+/* цифры с анимацией прокрутки */
+function setV(el,s,anim){
+  var c=el.lastElementChild;
+  if(!c){c=document.createElement('span');c.textContent=s;el.appendChild(c);return}
+  if(c.textContent===s)return;
+  if(!anim){c.textContent=s;return}
+  var n=document.createElement('span');n.textContent=s;
+  n.style.animation='nyIn .45s cubic-bezier(.22,1,.36,1) both';
+  c.style.animation='nyOut .45s cubic-bezier(.22,1,.36,1) both';
+  el.appendChild(n);
+  setTimeout(function(){while(el.children.length>1)el.removeChild(el.firstChild);n.style.animation=''},470);
+}
+function render(anim){
+  var n=Date.now(),L=Math.max(0,G.t-n),s=Math.floor(L/1000),
+      d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;
+  setV($('nyd'),''+d,anim);setV($('nyh'),pad(h),anim);setV($('nym'),pad(m),anim);setV($('nys'),pad(sc),anim);
+  $('nydl').textContent=pl(d,'день','дня','дней');
+  $('nyhl').textContent=pl(h,'час','часа','часов');
+  $('nyml').textContent=pl(m,'минута','минуты','минут');
+  $('nysl').textContent=pl(sc,'секунда','секунды','секунд');
+  var D=new Date(n);
+  $('nyT').textContent=(D.getMonth()===0&&D.getDate()===1)?'🎉 С Новым '+D.getFullYear()+' годом!':'До Нового '+G.y+' года';
+  var sY=new Date(G.y-1,0,1).getTime(),p=Math.min(1,Math.max(0,(n-sY)/(G.t-sY)));
+  $('nyB').style.width=(p*100).toFixed(2)+'%';
+  $('nyP').textContent='Год прошёл на '+(p*100).toFixed(1)+'%';
+}
+function tick(){
+  var n=Date.now();
+  if(n>=G.t){var late=n-G.t,oy=G.y;G=mk(n);if(late<12e4)celebrate(oy)}
+  if(open)render(!document.hidden);
+}
+setInterval(tick,250);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+
+/* панель: открыть / закрыть */
+function setOpen(v){
+  open=v;P.classList.remove('drag');P.style.transform='';
+  P.classList.toggle('open',v);P.setAttribute('aria-hidden',v?'false':'true');
+  document.documentElement.style.overflow=v?'hidden':'';
+  tab.style.display=v?'none':'';
+  if(v)render(false);
+}
+tab.onclick=function(){setOpen(true)};
+$('nyX').onclick=function(){setOpen(false)};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&open)setOpen(false)});
+
+/* свайп влево по странице — открыть */
+var EX='.apps-row,.modal,#thMenu,#back,.scream,#nyGreet button';
+var sx=0,sy=0,t0=0,md=0,dx=0,ok=false;
+addEventListener('touchstart',function(e){
+  if(open||e.touches.length!==1){ok=false;return}
+  var t=e.target;ok=!(t.closest&&t.closest(EX));
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();md=0;dx=0;
+},{passive:true});
+addEventListener('touchmove',function(e){
+  if(!ok||open)return;
+  var x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
+  if(!md){if(Math.abs(x)<10&&Math.abs(y)<10)return;md=(x<0&&Math.abs(x)>Math.abs(y)*1.3)?1:2}
+  if(md===1){dx=x;P.classList.add('drag');P.style.transform='translateX('+(innerWidth+Math.min(0,x))+'px)'}
+},{passive:true});
+function endOpen(){
+  if(ok&&md===1){var v=dx/Math.max(1,Date.now()-t0);setOpen(dx<-innerWidth*.28||(v<-.5&&dx<-50))}
+  ok=false;md=0;
+}
+addEventListener('touchend',endOpen);
+addEventListener('touchcancel',function(){if(ok&&md===1)setOpen(false);ok=false;md=0});
+
+/* свайп вправо по панели — закрыть (и не пускать события к жесту «backrooms») */
+var px=0,py=0,pt=0,pm=0,pdx=0;
+P.addEventListener('touchstart',function(e){e.stopPropagation();if(e.touches.length!==1)return;px=e.touches[0].clientX;py=e.touches[0].clientY;pt=Date.now();pm=0;pdx=0},{passive:true});
+P.addEventListener('touchmove',function(e){
+  e.stopPropagation();
+  var x=e.touches[0].clientX-px,y=e.touches[0].clientY-py;
+  if(!pm){if(Math.abs(x)<10&&Math.abs(y)<10)return;pm=(x>0&&Math.abs(x)>Math.abs(y)*1.3)?1:2}
+  if(pm===1){pdx=x;P.classList.add('drag');P.style.transform='translateX('+Math.max(0,x)+'px)'}
+},{passive:true});
+P.addEventListener('touchend',function(e){
+  e.stopPropagation();
+  if(pm===1){var v=pdx/Math.max(1,Date.now()-pt);setOpen(!(pdx>innerWidth*.28||(v>.5&&pdx>50)))}
+  pm=0;
+},{passive:true});
+P.addEventListener('touchcancel',function(e){e.stopPropagation();if(pm===1)setOpen(true);pm=0},{passive:true});
+P.addEventListener('wheel',function(e){e.stopPropagation()},{passive:true});
+
+/* ===== полночь: вибрация, хлопушки, салют, ёлки, снег ===== */
+var fx=$('nyfx'),cx=fx.getContext('2d'),gr=$('nyGreet'),parts=[],raf=0,vib=0,simT=0,last=0,live=false,
+    DUR=26,tR=0,tP=0,tE=0,tS=0,W=0,H=0,
+    RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
+    VP=[300,80,300,80,300,80,700,150,200,60,200,60,200,60,900,250],
+    VT=VP.reduce(function(a,b){return a+b},0),
+    COL=['#ff4d6d','#ffd54a','#3fd0ff','#7CFF6B','#ff6bd6','#b388ff','#ffffff','#ff9f1c'],
+    EM=['🎄','🎄','🎄','🎄','🎁','🎉','⭐','✨','🥂'];
+function R(a,b){return a+Math.random()*(b-a)}
+function pick(a){return a[(Math.random()*a.length)|0]}
+function size(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*r;fx.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',function(){if(live&&!RM)size()});
+
+function rocket(){parts.push({k:1,x:R(.12,.88)*W,y:H+10,px:0,py:0,vx:R(-30,30),vy:-H*R(.85,1.2),ty:H*R(.12,.45),c:pick(COL)})}
+function explode(x,y,c){
+  var n=70+((Math.random()*30)|0),c2=pick(COL),S=Math.min(W,H)*.9;
+  for(var i=0;i<n;i++){var a=Math.PI*2*i/n+R(-.05,.05),sp=R(.2,1)*S,L=R(.9,1.5);
+    parts.push({k:2,x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:L,max:L,c:i%3?c:c2})}
+}
+function popper(left){
+  var x=left?W*.04:W*.96,y=H-8;
+  for(var i=0;i<60;i++){
+    var th=R(28,78)*Math.PI/180,sp=R(.45,1.5)*H;
+    parts.push({k:3,x:x,y:y,vx:Math.cos(th)*sp*(left?1:-1),vy:-Math.sin(th)*sp,w:R(6,11),h:R(3,6),r:R(0,6.28),vr:R(-9,9),f:R(0,6.28),vf:R(4,10),life:R(4,6.5),max:6.5,c:pick(COL)})}
+}
+function emoji(){parts.push({k:4,e:pick(EM),x:R(0,1)*W,y:-40,vy:R(60,150),ph:R(0,6.28),s:R(26,50),r:R(-.4,.4),vr:R(-.8,.8)})}
+function flake(){parts.push({k:5,x:R(0,1)*W,y:-10,vy:R(50,130),ph:R(0,6.28),s:R(1.5,4)})}
+
+function frame(ts){
+  var dt=Math.min(.05,last?(ts-last)/1000:.016);last=ts;simT+=dt;
+  if(simT<DUR){
+    if((tR-=dt)<=0){tR=R(.35,.95);rocket()}
+    if((tP-=dt)<=0){tP=R(2.2,3.7);popper(Math.random()<.5)}
+    if((tE-=dt)<=0){tE=R(.25,.55);emoji()}
+    if(parts.length<1100&&(tS-=dt)<=0){tS=.03;flake()}
+  }
+  cx.clearRect(0,0,W,H);
+  cx.textAlign='center';cx.textBaseline='middle';
+  for(var i=parts.length-1;i>=0;i--){
+    var p=parts[i],dead=false;
+    if(p.k===1){
+      p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      cx.globalAlpha=1;cx.strokeStyle=p.c;cx.lineWidth=3;cx.beginPath();cx.moveTo(p.px,p.py);cx.lineTo(p.x,p.y);cx.stroke();
+      parts.push({k:2,x:p.x,y:p.y,vx:R(-25,25),vy:R(10,50),life:.45,max:.45,c:'#ffd54a'});
+      if(p.y<=p.ty){explode(p.x,p.y,p.c);dead=true}
+    }else if(p.k===2){
+      p.life-=dt;if(p.life<=0){dead=true}else{
+        var f=Math.exp(-2.2*dt);p.vx*=f;p.vy=p.vy*f+170*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+        var a=p.life/p.max;cx.globalAlpha=a;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1+2.2*a,0,6.283);cx.fill()}
+    }else if(p.k===3){
+      p.life-=dt;if(p.life<=0||p.y>H+30){dead=true}else{
+        var g=Math.exp(-1.7*dt);p.vx*=g;p.vy=p.vy*g+260*dt;p.x+=p.vx*dt+Math.sin(p.f)*18*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.f+=p.vf*dt;
+        cx.globalAlpha=Math.min(1,p.life);cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.f));
+        cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+    }else if(p.k===4){
+      p.y+=p.vy*dt;p.x+=Math.sin(simT*1.6+p.ph)*28*dt;p.r+=p.vr*dt;
+      if(p.y>H+60)dead=true;else{cx.globalAlpha=1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
+        cx.font=p.s+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';cx.fillText(p.e,0,0);cx.restore()}
+    }else{
+      p.y+=p.vy*dt;p.x+=Math.sin(simT*1.3+p.ph)*22*dt;
+      if(p.y>H+10)dead=true;else{cx.globalAlpha=.9;cx.fillStyle='#fff';cx.strokeStyle='rgba(110,150,200,.55)';cx.lineWidth=.8;
+        cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.283);cx.fill();cx.stroke()}
+    }
+    if(dead){parts[i]=parts[parts.length-1];parts.pop()}
+  }
+  cx.globalAlpha=1;
+  if(simT>=DUR&&!parts.length){stop();return}
+  raf=requestAnimationFrame(frame);
+}
+function vibStart(){
+  if(!navigator.vibrate)return;
+  try{navigator.vibrate(VP)}catch(e){}
+  vib=setInterval(function(){try{navigator.vibrate(VP)}catch(e){}},VT);
+}
+function celebrate(y){
+  if(live)return;live=true;simT=0;last=0;tR=.6;tP=2.5;tE=0;tS=0;parts.length=0;
+  $('nyYr').textContent=y;gr.classList.remove('show');void gr.offsetWidth;gr.classList.add('show');
+  vibStart();
+  if(RM){setTimeout(stop,8000);return}
+  size();fx.style.display='block';popper(true);popper(false);
+  for(var i=0;i<4;i++)setTimeout(function(){if(live)rocket()},i*200);
+  raf=requestAnimationFrame(frame);
+}
+function stop(){
+  live=false;cancelAnimationFrame(raf);clearInterval(vib);
+  try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){}
+  cx.clearRect(0,0,W,H);fx.style.display='none';gr.classList.remove('show');parts.length=0;
+}
+$('nyOk').onclick=stop;
+})();
 </script>
 </body>
 </html>
